@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="icons/perplexporter-logo.png" alt="PerplexPorter Logo" width="128">
+
 # PerplexPorter
 
 **Export your entire Perplexity AI conversation history — no limits, no telemetry, one click.**
