@@ -59,7 +59,7 @@
     .brand-icon {
       width: 28px;
       height: 28px;
-      fill: var(--primary);
+      object-fit: contain;
     }
 
     .brand-title {
@@ -440,11 +440,8 @@
   <div class="panel">
     <header>
       <div class="brand">
-        <!-- Modern SVG Icon representing threads/nodes -->
-        <svg class="brand-icon" viewBox="0 0 24 24">
-          <path d="M12 2C6.48 2 2 6.48 2 12c0 3.84 2.16 7.18 5.34 8.9L7 21h1.9l.7-1.42c.76.27 1.57.42 2.4.42 5.48 0 10-4.52 10-10S17.48 2 12 2zm1 14h-2v-2h2v2zm0-4h-2V7h2v5z"/>
-        </svg>
-        <span class="brand-title">Exporter</span>
+        <img class="brand-icon" src="icons/perplexport-logo.svg" alt="PerplexPorter Logo">
+        <span class="brand-title">PerplexPorter</span>
       </div>
       <div class="status-badge">
         <span class="status-dot" id="statusDot"></span>

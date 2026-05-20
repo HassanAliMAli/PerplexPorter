@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Perplexity Export",
+  "name": "PerplexPorter",
   "version": "1.0.0",
   "author": "Hassan Ali M Ali",
   "description": "Export all your Perplexity AI threads to JSON with one click",
@@ -8,16 +8,12 @@
   "host_permissions": ["https://www.perplexity.ai/*"],
   "action": {
     "default_popup": "popup.html",
-    "default_icon": {
-      "16": "icons/icon16.png",
-      "48": "icons/icon48.png",
-      "128": "icons/icon128.png"
-    }
+    "default_icon": "icons/perplexport-logo.svg"
   },
   "icons": {
-    "16": "icons/icon16.png",
-    "48": "icons/icon48.png",
-    "128": "icons/icon128.png"
+    "16": "icons/perplexport-logo.svg",
+    "48": "icons/perplexport-logo.svg",
+    "128": "icons/perplexport-logo.svg"
   },
   "content_scripts": [
     {

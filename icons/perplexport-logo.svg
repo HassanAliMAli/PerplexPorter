@@ -1,0 +1,57 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="#21808D"/>
+
+  <!-- Thread spine (left bars) -->
+  <g fill="white">
+    <rect x="132" y="156" width="96" height="18" rx="9"/>
+    <rect x="132" y="206" width="96" height="18" rx="9"/>
+    <rect x="132" y="256" width="96" height="18" rx="9"/>
+    <rect x="132" y="306" width="72" height="18" rx="9"/>
+  </g>
+
+  <!-- Portal / export shape (right, abstract) -->
+  <!-- Outer angled portal body -->
+  <path
+    d="
+      M 272 140
+      L 360 140
+      C 380 140 396 156 396 176
+      L 396 336
+      C 396 356 380 372 360 372
+      L 304 372
+      C 285 372 272 359 272 340
+      Z
+    "
+    fill="white"
+  />
+
+  <!-- Inner cut to create directional feeling / negative-space arrow -->
+  <path
+    d="
+      M 292 168
+      L 344 168
+      C 352 168 358 174 358 182
+      L 358 330
+      C 358 338 352 344 344 344
+      L 308 344
+      C 300 344 294 338 294 330
+      Z
+    "
+    fill="#21808D"
+  />
+
+  <!-- Subtle notch suggesting 'exit' / export -->
+  <path
+    d="
+      M 308 220
+      L 340 220
+      L 340 248
+      L 324 248
+      L 324 272
+      L 308 272
+      Z
+    "
+    fill="#21808D"
+  />
+</svg>

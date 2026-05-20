@@ -27,10 +27,10 @@ class PerplexityExporter {
   }
 
   init() {
-    console.log('[Perplexity Exporter] Content script initialized');
+    console.log('[PerplexPorter] Content script initialized');
 
     chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
-      console.log('[Perplexity Exporter] Message received:', msg.action);
+      console.log('[PerplexPorter] Message received:', msg.action);
       
       switch (msg.action) {
         case 'ping':
@@ -51,7 +51,7 @@ class PerplexityExporter {
 
         case 'startExport':
           if (this.isExporting) {
-            console.log('[Perplexity Exporter] Already exporting, ignoring request');
+            console.log('[PerplexPorter] Already exporting, ignoring request');
             sendResponse({ alreadyExporting: true });
             return true;
           }
@@ -61,11 +61,11 @@ class PerplexityExporter {
           this.runExport(msg.format || 'markdown')
             .then(() => {
               this.isExporting = false;
-              console.log('[Perplexity Exporter] Export completed successfully');
+              console.log('[PerplexPorter] Export completed successfully');
             })
             .catch(err => {
               this.isExporting = false;
-              console.error('[Perplexity Exporter] Export failed:', err);
+              console.error('[PerplexPorter] Export failed:', err);
               this.updatePopup(`Error: ${err.message || 'Export failed'}`, 0);
               chrome.runtime.sendMessage({ type: 'error', message: err.message || 'Export failed' });
             });
@@ -129,7 +129,7 @@ class PerplexityExporter {
     return new Promise(resolve => {
       chrome.storage.local.get('exportedSlugs', result => {
         this.exportedSlugs = result.exportedSlugs || [];
-        console.log('[Perplexity Exporter] Loaded archives:', this.exportedSlugs.length);
+        console.log('[PerplexPorter] Loaded archives:', this.exportedSlugs.length);
         resolve();
       });
     });
@@ -143,7 +143,7 @@ class PerplexityExporter {
     const freshSlugs = slugs.filter(s => !this.exportedSlugs.includes(s));
     this.exportedSlugs = this.exportedSlugs.concat(freshSlugs);
     chrome.storage.local.set({ exportedSlugs: this.exportedSlugs });
-    console.log('[Perplexity Exporter] Saved state updates. Newly added:', freshSlugs.length, 'Total:', this.exportedSlugs.length);
+    console.log('[PerplexPorter] Saved state updates. Newly added:', freshSlugs.length, 'Total:', this.exportedSlugs.length);
   }
 
   /**
@@ -163,7 +163,7 @@ class PerplexityExporter {
    * Triggers scroll automation loops down the Library page
    */
   startAutoScroll() {
-    console.log('[Perplexity Exporter] Scroll loop started');
+    console.log('[PerplexPorter] Scroll loop started');
     this.stopAutoScroll(); // Clear any existing scroll intervals
 
     this.scrollInterval = setInterval(() => {
@@ -190,7 +190,7 @@ class PerplexityExporter {
     if (this.scrollInterval) {
       clearInterval(this.scrollInterval);
       this.scrollInterval = null;
-      console.log('[Perplexity Exporter] Scroll loop stopped');
+      console.log('[PerplexPorter] Scroll loop stopped');
     }
   }
 
@@ -199,7 +199,7 @@ class PerplexityExporter {
    * @param {string} exportFormat - 'markdown' | 'json'
    */
   async runExport(exportFormat = 'markdown') {
-    console.log('[Perplexity Exporter] Export routine invoked');
+    console.log('[PerplexPorter] Export routine invoked');
     this.updatePopup('Loading archives...', 2);
     
     await this.loadExportedSlugs();
@@ -245,9 +245,9 @@ class PerplexityExporter {
           if (items.length < 10) break;
           offset += 100;
         }
-        console.log('[Perplexity Exporter] API 1 Discovery Total:', Object.keys(slugTitleMap).length);
+        console.log('[PerplexPorter] API 1 Discovery Total:', Object.keys(slugTitleMap).length);
       } catch (err) {
-        console.warn('[Perplexity Exporter] API 1 Polling failure:', err.message);
+        console.warn('[PerplexPorter] API 1 Polling failure:', err.message);
       }
 
       // API Endpoint 2: Primary Thread List endpoint (handles up to 2000 items)
@@ -274,9 +274,9 @@ class PerplexityExporter {
           if (items.length < 100) break;
           offset += 100;
         }
-        console.log('[Perplexity Exporter] API 2 Discovery Total:', Object.keys(slugTitleMap).length);
+        console.log('[PerplexPorter] API 2 Discovery Total:', Object.keys(slugTitleMap).length);
       } catch (err) {
-        console.warn('[Perplexity Exporter] API 2 Polling failure:', err.message);
+        console.warn('[PerplexPorter] API 2 Polling failure:', err.message);
       }
 
       // API Endpoint 3: Core Search API querying (performs fuzzy queries to discover deeper index)
@@ -306,9 +306,9 @@ class PerplexityExporter {
               offset += 50;
             }
           }
-          console.log('[Perplexity Exporter] API 3 Discovery Total:', Object.keys(slugTitleMap).length);
+          console.log('[PerplexPorter] API 3 Discovery Total:', Object.keys(slugTitleMap).length);
         } catch (err) {
-          console.warn('[Perplexity Exporter] Search Endpoint Polling failure:', err.message);
+          console.warn('[PerplexPorter] Search Endpoint Polling failure:', err.message);
         }
       }
 
@@ -325,7 +325,7 @@ class PerplexityExporter {
       });
       
       const allFoundSlugs = Object.keys(slugTitleMap);
-      console.log('[Perplexity Exporter] Consolidated Discovery Total:', allFoundSlugs.length);
+      console.log('[PerplexPorter] Consolidated Discovery Total:', allFoundSlugs.length);
 
       // Filter out previously exported slugs for delta-export
       const newSlugs = allFoundSlugs.filter(slug => !this.exportedSlugs.includes(slug));
@@ -363,7 +363,7 @@ class PerplexityExporter {
             const detailedData = await this.xhrFetch(`/rest/thread/${slug}?version=2.18`, null, 'GET');
             batchResults.push({ slug, data: detailedData });
           } catch (err) {
-            console.error(`[Perplexity Exporter] Fetch failed for thread slug ${slug}:`, err.message);
+            console.error(`[PerplexPorter] Fetch failed for thread slug ${slug}:`, err.message);
             batchResults.push(null);
           }
           // Throttle delay to prevent rate limit penalties
@@ -550,7 +550,7 @@ class PerplexityExporter {
       });
 
     } catch (err) {
-      console.error('[Perplexity Exporter] Unhandled runExport failure:', err);
+      console.error('[PerplexPorter] Unhandled runExport failure:', err);
       chrome.runtime.sendMessage({ type: 'error', message: err.message || 'Export routine crashed' });
     }
   }

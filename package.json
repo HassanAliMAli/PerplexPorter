@@ -1,12 +1,12 @@
 {
-  "name": "perplexity-exporter",
+  "name": "PerplexPorter",
   "version": "1.0.0",
   "description": "Premium Chrome Extension to export Perplexity AI conversation history",
   "author": "Hassan Ali M Ali <hassanali205031@gmail.com> (https://hassanali.site)",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/HassanAliMAli/perplexity-exporter.git"
+    "url": "git+https://github.com/HassanAliMAli/PerplexPorter.git"
   },
   "dependencies": {
     "ws": "^8.20.1"
